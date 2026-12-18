@@ -1,0 +1,24 @@
+# A cada push na main, envia ao InfinityFree só os arquivos que mudaram.
+# Senhas ficam em Settings > Secrets and variables > Actions (não aparecem no repo público).
+name: Deploy InfinityFree
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            direcao-de-design.md
+            preparar-hospedagem.ps1

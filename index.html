@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mateus Costa</title>
+<meta name="description" content="Mateus Costa writes software for Windows, in C++ and with AI agents. Main project: Lunmi, an assistant that carries out tasks on the computer.">
+<meta name="theme-color" content="#FAFAF8">
+<meta property="og:title" content="Mateus Costa">
+<meta property="og:description" content="Software for Windows, C++ and AI agents.">
+<meta property="og:image" content="assets/mateus-costa.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317181B'/%3E%3Ctext x='16' y='23' font-family='monospace' font-weight='700' font-size='20' text-anchor='middle' fill='%23EE7A3C'%3E%25%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
+<style>
+:root {
+  --paper: #FAFAF8;
+  --ink: #17181B;
+  --ink-2: #55585F;
+  --orange: #EE7A3C;
+  --orange-ink: #B1461A;
+  --blue: #8EA2D8;
+  --blue-ink: #4A5DA0;
+  --line: #E8E8E3;
+  --s: 16px;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --halo: 0 0 10px var(--paper), 0 0 3px var(--paper), 0 0 1px var(--paper);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #050506;
+  --ink: #ECECE6;
+  --ink-2: #9A9DA6;
+  --orange-ink: #F29B67;
+  --line: #2A2B30;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scrollbar-color: var(--ink-2) var(--paper); }
+body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: var(--orange); color: #fff; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+#pond { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; transition: opacity .85s cubic-bezier(.45, 0, .25, 1); }
+#pond.swap { opacity: 0; transition-duration: .65s; }
+/* elements rise into place as they scroll in (class added by site.js, so without JS everything shows) */
+.rise { opacity: 0; transform: translateY(64px); filter: blur(6px); transition: opacity 1.3s cubic-bezier(.16, 1, .3, 1), transform 1.6s cubic-bezier(.16, 1, .3, 1), filter 1.3s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--d, 0s); }
+.rise[data-from="top"] { transform: translateY(-64px); }
+.rise.in { opacity: 1; transform: none; filter: none; }
+/* no panels behind words: the animals swim under them, veiled; a soft halo keeps the letters crisp */
+[data-veil] { text-shadow: var(--halo); }
+.glass { background: color-mix(in srgb, var(--paper) 62%, transparent); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); }
+.page { position: relative; z-index: 1; max-width: 1408px; margin: 0 auto; padding: 0 calc(var(--s) * 2); }
+.cap { font: 500 .75rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 9; background: var(--ink); color: var(--paper); padding: 12px 16px; }
+.skip:focus { top: 8px; }
+
+/* links invert into a tile on hover */
+.tl { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; transition: background .12s, color .12s; }
+.tl:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+
+header { display: flex; justify-content: space-between; align-items: center; height: calc(var(--s) * 5); }
+header nav { display: flex; gap: calc(var(--s) * 1.5); }
+.mark { padding: 4px 0; }
+
+/* hero */
+.hero { min-height: calc(100svh - var(--s) * 5); display: flex; flex-direction: column; justify-content: center; gap: calc(var(--s) * 3); padding-bottom: calc(var(--s) * 4); }
+.hero canvas { width: 100%; height: clamp(180px, 42vh, 460px); display: block; }
+.hero .under { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s); align-items: end; }
+.hero .say { grid-column: 1 / 8; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.35; letter-spacing: -.01em; max-width: 34ch; justify-self: start; }
+.hero .say b { font-weight: 650; }
+.hero .meta { grid-column: 9 / 13; justify-self: end; text-align: right; }
+
+/* project chapters: a live scene beside the words, alternating sides */
+.proj { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 calc(var(--s) * 2); align-items: center; min-height: 100svh; padding: calc(var(--s) * 6) 0; }
+.proj .txt { grid-column: 1 / 6; padding: calc(var(--s) * 1.5) calc(var(--s) * 1.5) calc(var(--s) * 1.5) 0; }
+.proj .stage { grid-column: 6 / 13; position: relative; height: clamp(400px, 70vh, 640px); }
+.proj.flip .txt { grid-column: 8 / 13; grid-row: 1; padding: calc(var(--s) * 1.5) 0 calc(var(--s) * 1.5) calc(var(--s) * 1.5); }
+.proj.flip .stage { grid-column: 1 / 8; grid-row: 1; }
+.stage { position: relative; }
+canvas[data-scene="portrait"] { cursor: pointer; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage .hint { position: absolute; left: 0; bottom: -36px; color: var(--ink-2); }
+h2 { font: 800 clamp(2.75rem, 5.6vw, 5.25rem)/.92 var(--sans); font-stretch: 108%; letter-spacing: -.035em; min-height: .92em; }
+.txt p { margin-top: calc(var(--s) * 1.5); font-size: 1.125rem; max-width: 40ch; color: var(--ink); }
+.txt ul { list-style: none; margin-top: calc(var(--s) * 1.5); border-top: 1px solid var(--ink); }
+.txt li { display: flex; justify-content: space-between; gap: var(--s); padding: 10px 0; border-bottom: 1px solid var(--line); }
+.txt li span:first-child { color: var(--ink-2); }
+.txt .go { margin-top: var(--s); display: flex; flex-wrap: wrap; gap: 0 var(--s); }
+
+/* lunmi stage: the real orb and the conversation it is having */
+.orb { position: absolute; left: 50%; top: 40%; width: min(300px, 58%); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.orb canvas { position: static; }
+.orb.off { display: none; }
+.log { position: absolute; left: 0; right: 0; bottom: 0; list-style: none; padding: 10px 12px; border-radius: 4px; min-height: 9.5em; font: 400 .875rem/1.5 var(--mono); }
+.log li { display: grid; grid-template-columns: 4.5em 1fr; gap: 8px; padding: 2px 0; }
+.log li span { color: var(--ink-2); text-transform: uppercase; font-size: .75rem; letter-spacing: .06em; padding-top: 1px; }
+.log li.you { color: var(--orange-ink); }
+
+/* about + contact */
+.about { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 calc(var(--s) * 2); align-items: center; min-height: 100svh; padding: calc(var(--s) * 6) 0; }
+.about .stage { grid-column: 1 / 6; height: clamp(440px, 78vh, 720px); }
+.about .txt { grid-column: 7 / 13; padding: calc(var(--s) * 1.5) 0 calc(var(--s) * 1.5) calc(var(--s) * 1.5); }
+.about .txt p + p { color: var(--ink-2); }
+.tools { margin-top: calc(var(--s) * 2); display: flex; flex-wrap: wrap; gap: 6px; }
+.tools span { padding: 3px 7px; background: var(--ink); color: var(--paper); text-shadow: none; }
+.tl:hover, .controls button, .controls a { text-shadow: none; }
+.contact { min-height: 70svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--s) * 6) 0 calc(var(--s) * 4); }
+.contact .txt { align-self: start; padding: var(--s) var(--s) var(--s) 0; }
+.contact h2 { font-size: clamp(3.5rem, 10vw, 9rem); }
+.contact .big { margin-top: calc(var(--s) * 2); display: flex; flex-wrap: wrap; gap: 0 calc(var(--s) * 2); font-size: clamp(1.25rem, 2.2vw, 1.75rem); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px var(--s); padding: calc(var(--s) * 2) 0 calc(var(--s) * 5); color: var(--ink-2); }
+footer span { padding: 2px 0; }
+.controls { position: fixed; left: 16px; bottom: 16px; z-index: 5; display: flex; gap: 8px; }
+.controls.right { left: auto; right: 16px; }
+.controls button, .controls a { display: inline-flex; align-items: center; text-decoration: none; min-height: 44px; padding: 0 14px; color: var(--ink); cursor: pointer; border-radius: 4px; transition: background .15s, color .15s; }
+.controls a:hover, .controls button:hover { background: var(--ink); color: var(--paper); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .page { padding: 0 var(--s); }
+  .hero { min-height: 0; padding: calc(var(--s) * 4) 0; }
+  .hero canvas { height: calc(34vw + 28px); }
+  .controls button, .controls a { min-height: 40px; padding: 0 10px; }
+  .hero .under, .proj, .about { grid-template-columns: 1fr; }
+  .hero .say, .hero .meta { grid-column: 1; justify-self: start; text-align: left; }
+  .proj, .about { min-height: 0; padding: calc(var(--s) * 4) 0; row-gap: calc(var(--s) * 3); }
+  .proj .txt, .proj.flip .txt, .about .txt { grid-column: 1; grid-row: 1; padding: var(--s) var(--s) var(--s) 0; }
+  .proj .stage, .proj.flip .stage, .about .stage { grid-column: 1; grid-row: 2; height: 440px; }
+  .about .stage { height: 520px; }
+  .orb { width: min(240px, 62%); top: 36%; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo" data-i18n="skip">Skip to content</a>
+<canvas id="pond" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="cap" data-veil>
+    <span class="mark">Mateus Costa</span>
+    <nav aria-label="Main" data-i18n-aria="nav">
+      <a class="tl" href="#lunmi" data-i18n="nav.work">Work</a>
+      <a class="tl" href="#sobre" data-i18n="nav.about">About</a>
+      <a class="tl" href="#contato" data-i18n="nav.contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="nome" data-animal="koi">
+      <h1 id="nome" class="sr">Mateus Costa</h1>
+      <canvas data-scene="name" data-veil aria-hidden="true"></canvas>
+      <div class="under">
+        <p class="say" data-veil data-i18n="hero">I write software for <b>Windows</b>, in <b>C++</b> and with <b>AI agents</b>. Below, five projects, each one running live.</p>
+        <p class="meta cap" data-veil><a class="tl" href="https://github.com/MateusCosta888" target="_blank" rel="noopener">github.com/MateusCosta888</a></p>
+      </div>
+    </section>
+
+    <section class="proj" id="lunmi" aria-labelledby="h-lunmi" data-animal="jellyfish">
+      <div class="txt" data-veil>
+        <h2 id="h-lunmi" data-decode>Lunmi</h2>
+        <p data-i18n="lunmi">An AI assistant for Windows that talks and acts on the computer. It asks before acting, checks the result, and tells you when it couldn't confirm it.</p>
+        <ul class="cap">
+          <li><span data-i18n="built">Built with</span><span>Electron · Python · UFO²</span></li>
+          <li><span data-i18n="status">Status</span><span>Beta 8 · Windows x64</span></li>
+          <li><span data-i18n="model">Model</span><span data-i18n="model.v">Chosen by the user</span></li>
+        </ul>
+        <div class="go cap">
+          <a class="tl" href="https://github.com/MateusCosta888/Lunmi" target="_blank" rel="noopener" data-i18n="lunmi.code">Lunmi source</a>
+          <a class="tl" href="https://github.com/MateusCosta888/Lunmi/releases/tag/v1.0.0-beta.8" target="_blank" rel="noopener" data-i18n="lunmi.beta">Download the beta</a>
+        </div>
+      </div>
+      <div class="stage" data-veil>
+        <canvas data-scene="lunmi" aria-hidden="true"></canvas>
+        <div class="orb" role="img" aria-label="Lunmi's orb, with eyes that follow the cursor" data-i18n-aria="orb"><canvas id="orb-canvas"></canvas></div>
+        <ol class="log glass" id="lunmi-log" aria-label="Example conversation with Lunmi" data-i18n-aria="log"></ol>
+      </div>
+    </section>
+
+    <section class="proj flip" id="melhorar-prompt" aria-labelledby="h-mp" data-animal="butterflies">
+      <div class="txt" data-veil>
+        <h2 id="h-mp" data-decode>Melhorar Prompt</h2>
+        <p data-i18n="mp">A button in Claude Code that turns a vague request into a concrete one, using what the conversation already says. It revises without inventing requirements, and never sends anything for you.</p>
+        <ul class="cap">
+          <li><span data-i18n="type">Type</span><span data-i18n="mp.type">Claude Code mod</span></li>
+          <li><span data-i18n="built">Built with</span><span>TypeScript</span></li>
+        </ul>
+        <div class="go cap"><a class="tl" href="https://github.com/Chapisco888/Prompt-Improve-Mod" target="_blank" rel="noopener" data-i18n="mp.code">Melhorar Prompt source</a></div>
+      </div>
+      <div class="stage" data-veil>
+        <canvas data-scene="prompt" role="img" aria-label="Before: now fix that part that's broken. After: Now fix the e-mail validation in src/Signup.tsx, which still rejects addresses with '+'. Find the cause before changing anything and don't touch what already works." data-i18n-aria="mp.scene"></canvas>
+      </div>
+    </section>
+
+    <section class="proj" id="handpaint" aria-labelledby="h-hp" data-animal="hummingbirds">
+      <div class="txt" data-veil>
+        <h2 id="h-hp" data-decode>HandPaint</h2>
+        <p data-i18n="hp">Drawing in the air with a webcam. Tracking finds 21 points on the hand: a raised index finger becomes a brush, and a closed fist becomes an eraser.</p>
+        <ul class="cap">
+          <li><span data-i18n="built">Built with</span><span>C++17 · OpenCV · MediaPipe</span></li>
+          <li><span data-i18n="colors">Colors</span><span data-i18n="hp.colors">5 inks and an eraser</span></li>
+        </ul>
+        <div class="go cap"><a class="tl" href="https://github.com/MateusCosta888/HandPinter" target="_blank" rel="noopener" data-i18n="hp.code">HandPaint source</a></div>
+      </div>
+      <div class="stage" data-veil>
+        <canvas data-scene="hand" role="img" aria-label="A hand made of characters draws with its index finger and erases with a closed fist" data-i18n-aria="hp.scene"></canvas>
+        <p class="hint cap" data-i18n="hp.hint">Move the mouse to draw · hold the click to erase</p>
+      </div>
+    </section>
+
+    <section class="proj flip" id="chapix" aria-labelledby="h-cx" data-animal="cranes">
+      <div class="txt" data-veil>
+        <h2 id="h-cx" data-decode>ChapiX</h2>
+        <p data-i18n="cx">A god-game sandbox written from scratch. The terrain is procedural, and the villagers run on state machines to decide for themselves what to do.</p>
+        <ul class="cap">
+          <li><span data-i18n="built">Built with</span><span>C++ · Raylib</span></li>
+          <li><span data-i18n="type">Type</span><span data-i18n="cx.type">Simulation game</span></li>
+        </ul>
+        <div class="go cap"><a class="tl" href="https://github.com/MateusCosta888/Chapix---Divine-SandBox" target="_blank" rel="noopener" data-i18n="cx.code">ChapiX source</a></div>
+      </div>
+      <div class="stage" data-veil>
+        <canvas data-scene="world" role="img" aria-label="An island made from noise, where villagers cut trees and carry the wood home" data-i18n-aria="cx.scene"></canvas>
+        <p class="hint cap" data-i18n="cx.hint">Click to raise land</p>
+      </div>
+    </section>
+
+    <section class="proj" id="sprintg" aria-labelledby="h-sg" data-animal="swallows">
+      <div class="txt" data-veil>
+        <h2 id="h-sg" data-decode>SprintG</h2>
+        <p data-i18n="sg">A sprint manager with draggable windows and a command palette. Each account can create a revocable link so AI agents can read the board, add tasks and mark work as done.</p>
+        <ul class="cap">
+          <li><span data-i18n="built">Built with</span><span data-i18n="sg.stack">Framework-free JS · PHP · MySQL</span></li>
+          <li><span data-i18n="shortcut">Shortcut</span><span>Ctrl+K</span></li>
+        </ul>
+        <div class="go cap"><a class="tl" href="https://github.com/MateusCosta888/SprintGestor" target="_blank" rel="noopener" data-i18n="sg.code">SprintG source</a></div>
+      </div>
+      <div class="stage" data-veil>
+        <canvas data-scene="sprint" role="img" aria-label="A board where tasks move from planned to in progress to done" data-i18n-aria="sg.scene"></canvas>
+      </div>
+    </section>
+
+    <section class="about" id="sobre" aria-labelledby="h-sobre" data-animal="moths">
+      <div class="stage" data-veil>
+        <canvas data-scene="portrait" role="button" tabindex="0" aria-pressed="false" aria-label="ASCII portrait of Mateus Costa. Click to switch between ASCII and photo; the cursor shows the other version" data-i18n-aria="portrait"></canvas>
+        <p class="hint cap" data-i18n="portrait.hint">Hover for the x-ray · click to switch</p>
+      </div>
+      <div class="txt" data-veil>
+        <h2 id="h-sobre" data-decode data-i18n="about">About</h2>
+        <p data-i18n="about.1">I work between C++ and the web. My projects range from a Raylib sandbox to a desktop assistant in Electron and Python.</p>
+        <p data-i18n="about.2">I like software that does something concrete on someone's machine, and is honest when it couldn't.</p>
+        <div class="tools cap"><span>C++</span><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Electron</span><span>OpenCV</span><span>Raylib</span><span>PHP</span><span>MySQL</span></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="h-contato" data-animal="turtles">
+      <div class="txt" data-veil>
+        <h2 id="h-contato" data-decode data-i18n="contact">Contact</h2>
+        <div class="big">
+          <a class="tl" href="https://github.com/MateusCosta888" target="_blank" rel="noopener">github/MateusCosta888</a>
+          <a class="tl" href="mailto:mateusntcosta@gmail.com">mateusntcosta@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cap" data-veil>
+    <span>© 2026 Mateus Costa</span>
+    <a class="tl" href="assets/Mateus_Costa_CV.pdf" download="Mateus_Costa_CV.pdf" data-i18n="cv.pdf">Download CV (PDF)</a>
+  </footer>
+</div>
+
+<div class="controls cap">
+  <button type="button" id="theme" class="glass" aria-pressed="false">Dark theme</button>
+  <a class="glass" href="assets/Mateus_Costa_CV.pdf" download="Mateus_Costa_CV.pdf" data-i18n="cv">Download CV</a>
+</div>
+<div class="controls right cap">
+  <button type="button" id="lang" class="glass" lang="pt-BR">Português</button>
+</div>
+
+<script src="assets/portrait-txt.js"></script>
+<script src="assets/zoo/zoo-core.js"></script>
+<script src="assets/site.js?v=12"></script>
+<script type="module">
+  import { mountLiveOrb } from './assets/orb/liveRenderer.js';
+  const c = document.getElementById('orb-canvas');
+  window.__lunmiOrb = mountLiveOrb(c, { onUnavailable: () => c.parentElement.classList.add('off') });
+</script>
+</body>
+</html>
