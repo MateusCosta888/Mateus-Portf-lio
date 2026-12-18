@@ -43,9 +43,9 @@
   const PT = {
     skip: 'Pular para o conteúdo', nav: 'Principal', 'nav.work': 'Trabalho', 'nav.about': 'Sobre', 'nav.contact': 'Contato',
     hero: 'Escrevo software para <b>Windows</b>, em <b>C++</b> e com <b>agentes de IA</b>. Abaixo, cinco projetos, cada um rodando ao vivo.',
-    lunmi: 'Uma assistente de IA para Windows que conversa e age no computador. Ela pede confirmação antes de agir, verifica o resultado e avisa quando não conseguiu confirmar.',
-    built: 'Feito com', status: 'Estado', model: 'Modelo', 'model.v': 'Escolhido por quem usa', type: 'Tipo', colors: 'Cores', shortcut: 'Atalho',
-    'lunmi.code': 'Código da Lunmi', 'lunmi.beta': 'Baixar a beta', orb: 'Orb da Lunmi, com olhos que seguem o cursor', log: 'Exemplo de conversa com a Lunmi',
+    lunmi: 'Uma assistente de voz para Windows que fica no canto da tela como um orbe com olhos. Segure Ctrl + Alt e fale: ela responde com Claude ou ChatGPT, pesquisa na web, lembra o que importa e pede confirmação antes de mexer no computador.',
+    built: 'Feito com', status: 'Estado', model: 'Modelo', 'model.v': 'Claude ou ChatGPT, com a sua conta', type: 'Tipo', colors: 'Cores', shortcut: 'Atalho',
+    'lunmi.code': 'Como instalar', 'lunmi.beta': 'Baixar a Lunmi Fast', orb: 'Orb da Lunmi, com olhos que seguem o cursor', log: 'Exemplo de conversa com a Lunmi',
     mp: 'Um botão no Claude Code que transforma um pedido vago em um pedido concreto, usando o que a conversa já diz. Ele revisa, não inventa requisitos, e nunca envia nada por você.',
     'mp.type': 'Mod para o Claude Code', 'mp.code': 'Código do Melhorar Prompt',
     'mp.scene': "Antes: agora arruma essa parte q esta ruim. Depois: Agora arruma a validação de e-mail em src/Signup.tsx, que ainda rejeita endereços com '+'. Investiga a causa antes de alterar e não mexe no que já funciona.",
@@ -57,7 +57,7 @@
     sg: 'Gestor de sprints com janelas arrastáveis e paleta de comandos. Cada conta pode gerar um link revogável para que agentes de IA leiam o quadro, criem tarefas e marquem trabalho feito.',
     'sg.stack': 'JS sem framework · PHP · MySQL', 'sg.code': 'Código do SprintG', 'sg.scene': 'Quadro com tarefas passando de planeada para em curso e feita',
     portrait: 'Retrato de Mateus Costa em ASCII. Clique para trocar entre ASCII e foto; o cursor mostra a outra versão', 'portrait.hint': 'Passe o mouse para o raio-x · clique para trocar',
-    about: 'Sobre', 'about.1': 'Trabalho entre o C++ e a web. Meus projetos vão de um sandbox em Raylib a uma assistente desktop em Electron e Python.',
+    about: 'Sobre', 'about.1': 'Trabalho entre o C++ e a web. Meus projetos vão de um sandbox em Raylib a uma assistente de voz em Tauri e Rust.',
     'about.2': 'Gosto de software que faz algo concreto na máquina de alguém e que diz com honestidade quando não conseguiu.',
     contact: 'Contato', 'cv.pdf': 'Baixar CV (PDF)', cv: 'Baixar CV',
   };
@@ -65,23 +65,23 @@
   const SAY = {
     en: {
       dark: 'Dark theme', light: 'Light theme', other: 'Português', otherLang: 'pt-BR',
-      desc: 'Mateus Costa writes software for Windows, in C++ and with AI agents. Main project: Lunmi, an assistant that carries out tasks on the computer.',
+      desc: 'Mateus Costa writes software for Windows, in C++ and with AI agents. Main project: Lunmi Fast, a voice assistant for Windows.',
       draft: "now fix that part that's broken",
       better: "Now fix the e-mail validation in src/Signup.tsx, which still rejects addresses with '+'. Find the cause before changing anything and don't touch what already works.",
       lanes: [['PLANNED', 'PLAN'], ['IN PROGRESS', 'DOING'], ['DONE', 'DONE']],
       move: (id, toDone) => `> move ${id} to ${toDone ? 'done' : 'in progress'}`,
       you: 'you',
-      steps: ['Create a folder called Lunmi Test on the desktop.', 'I’ll create the folder “Lunmi Test”. Confirm?', 'Confirm', 'Working on the desktop…', 'Folder created. I checked: it’s on the desktop.'],
+      steps: ['Remind me to call Ana at 6 pm.', 'I’ll set a reminder for 6 pm: “Call Ana”. Confirm?', 'Confirm', 'Saving the reminder…', 'Done. It’s in today’s reminders.'],
     },
     pt: {
       dark: 'Tema escuro', light: 'Tema claro', other: 'English', otherLang: 'en',
-      desc: 'Mateus Costa escreve software para Windows, em C++ e com agentes de IA. Projeto principal: a Lunmi, uma assistente que executa tarefas no computador.',
+      desc: 'Mateus Costa escreve software para Windows, em C++ e com agentes de IA. Projeto principal: a Lunmi Fast, uma assistente de voz para Windows.',
       draft: 'agora arruma essa parte q esta ruim',
       better: "Agora arruma a validação de e-mail em src/Signup.tsx, que ainda rejeita endereços com '+'. Investiga a causa antes de alterar e não mexe no que já funciona.",
       lanes: [['PLANEADA', 'PLAN'], ['EM CURSO', 'CURSO'], ['FEITA', 'FEITA']],
       move: (id, toDone) => `> mover ${id} para ${toDone ? 'feita' : 'em curso'}`,
       you: 'você',
-      steps: ['Cria uma pasta chamada Teste Lunmi na área de trabalho.', 'Vou criar a pasta “Teste Lunmi”. Confirma?', 'Confirmar', 'Executando na área de trabalho…', 'Pasta criada. Verifiquei: ela está na área de trabalho.'],
+      steps: ['Me lembra de ligar para a Ana às 18h.', 'Vou criar um lembrete para as 18h: “Ligar para a Ana”. Confirma?', 'Confirmar', 'Salvando o lembrete…', 'Feito. Está nos lembretes de hoje.'],
     },
   };
   const EN = {};
